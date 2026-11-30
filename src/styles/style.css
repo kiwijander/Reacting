@@ -510,3 +510,146 @@ button.btn--small {
 .no-results {
   color: var(--muted);
 }
+
+/* Status page */
+.status-message {
+  color: var(--muted);
+}
+
+.status-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.status-card {
+  padding: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.status-card__top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.status-card__logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.status-card__name {
+  font-size: 1.1rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(154, 161, 185, 0.15);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-badge--ok {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+}
+
+.status-badge--down {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+}
+
+.status-card__time {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Mini game */
+.game {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.game button.btn {
+  margin-bottom: 0;
+}
+
+.game__score {
+  margin: 0.25rem 0 1rem;
+  color: var(--muted);
+}
+
+.game__question {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.game__name {
+  color: var(--accent);
+  text-transform: capitalize;
+}
+
+.game__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.game__result {
+  font-weight: 600;
+}
+
+.game__result--right {
+  color: #34d399;
+}
+
+.game__result--wrong {
+  color: #f87171;
+}
+
+/* GitHub status box */
+.github-status {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+
+.github-status__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.github-status__dot--ok {
+  background: #34d399;
+}
+
+.github-status__dot--down {
+  background: #f87171;
+}
