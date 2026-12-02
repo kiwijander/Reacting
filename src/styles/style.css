@@ -573,6 +573,15 @@ button.btn--small {
   font-size: 0.8rem;
 }
 
+/* Game dropdown */
+.game-toggle button.btn {
+  margin-bottom: 1.5rem;
+}
+
+.game-toggle .game {
+  margin-top: 0;
+}
+
 /* Mini game */
 .game {
   margin-top: 3rem;
@@ -620,6 +629,18 @@ button.btn--small {
   color: #f87171;
 }
 
+.game__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+}
+
 /* GitHub status box */
 .github-status {
   position: fixed;
@@ -652,4 +673,76 @@ button.btn--small {
 
 .github-status__dot--down {
   background: #f87171;
+}
+
+/* Register and login */
+.auth {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.auth .section__title {
+  margin-bottom: 0.5rem;
+}
+
+.auth__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.auth__input {
+  padding: 0.8rem 1.1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+}
+
+.auth__input:focus {
+  border-color: var(--accent);
+}
+
+.auth__hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.auth__errors {
+  padding-left: 1.2rem;
+  color: #f87171;
+  font-size: 0.9rem;
+  list-style: disc;
+}
+
+.auth__error {
+  color: #f87171;
+  font-size: 0.9rem;
+}
+
+.auth__success {
+  color: #34d399;
+}
+
+.auth__success a,
+.auth__switch a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.auth button.btn {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.auth__switch {
+  color: var(--muted);
+  font-size: 0.9rem;
 }

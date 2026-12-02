@@ -1,6 +1,9 @@
 // Up or down game
 import { useState } from 'react'
 
+// How many rounds in one game
+const ROUNDS = 5
+
 function Statusgame({ services }) {
   const [round, setRound] = useState(0)
   const [score, setScore] = useState(0)
@@ -27,6 +30,17 @@ function Statusgame({ services }) {
     setGuess(null)
     setRound(round + 1)
   }
+
+  // Start over after the last round
+  function playAgain() {
+    setGuess(null)
+    setRound(round + 1)
+    setScore(0)
+    setPlayed(0)
+  }
+
+  // The game is over after 5 rounds
+  const finished = played === ROUNDS && guess !== null
 
   return (
     <div className="game">
@@ -64,8 +78,23 @@ function Statusgame({ services }) {
             {isCorrect ? 'Correct!' : 'Wrong!'}{' '}
             <span className="game__name">{current.name}</span> is {current.status}.
           </p>
-          <button type="button" className="btn" onClick={nextRound}>
-            Next
+          {!finished && (
+            <button type="button" className="btn" onClick={nextRound}>
+              Next
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Message after 5 rounds */}
+      {finished && (
+        <div className="game__summary">
+          <p>
+            Game over! You got <strong>{score}</strong> right and{' '}
+            <strong>{played - score}</strong> wrong.
+          </p>
+          <button type="button" className="btn" onClick={playAgain}>
+            Play again
           </button>
         </div>
       )}

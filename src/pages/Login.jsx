@@ -18,8 +18,9 @@ function Login() {
 
     if (savedUsername === null) {
       setError('No account found. Register first.')
-    } else if (username.trim() === savedUsername && password === savedPassword) {
+    } else if (username.trim().toLowerCase() === savedUsername.toLowerCase() && password === savedPassword) {
       // Correct login, go to the game
+      localStorage.setItem('loggedIn', 'true')
       navigate('/status')
     } else {
       setError('Wrong username or password.')

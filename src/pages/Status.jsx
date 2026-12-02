@@ -1,5 +1,6 @@
 // Status page
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import Statusgame from '../components/Statusgame'
 
 // Services to check
@@ -18,6 +19,12 @@ function Status() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
   const [refreshCount, setRefreshCount] = useState(0)
+
+  // Is the game dropdown open?
+  const [showGame, setShowGame] = useState(false)
+
+  // Is the user logged in?
+  const loggedIn = localStorage.getItem('loggedIn') === 'true'
 
   // Get the status when the page opens and when refreshing
   useEffect(() => {
@@ -60,7 +67,7 @@ function Status() {
       <div className="container">
         <h1 className="section__title">Status</h1>
         <p className="section__lead">
-          Live status from isitdownstatus.com
+          Is it up or down? Live status from isitdownstatus.com.
         </p>
 
         {/* Refresh button */}
@@ -72,6 +79,25 @@ function Status() {
           Refresh
         </button>
 
+        {/* Game dropdown, only when logged in */}
+        {loggedIn ? (
+          <div className="game-toggle">
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={() => setShowGame(!showGame)}
+            >
+              {showGame ? 'Close the game ▲' : 'Play the up or down game ▼'}
+            </button>
+
+            {showGame && !loading && !error && <Statusgame services={services} />}
+          </div>
+        ) : (
+          <p className="status-message">
+            <Link to="/login">Log in</Link> to play the up or down game.
+          </p>
+        )}
+
         {loading && <p className="status-message">Loading...</p>}
 
         {error && (
@@ -80,8 +106,8 @@ function Status() {
           </p>
         )}
 
-        {/* One card for each service */}
-        {!loading && !error && (
+        {/* One card for each service, hidden while playing */}
+        {!showGame && !loading && !error && (
           <div className="status-grid">
             {services.map((service) => (
               <article className="status-card" key={service.slug}>
@@ -110,9 +136,6 @@ function Status() {
             ))}
           </div>
         )}
-
-        {/* Game */}
-        {!loading && !error && <Statusgame services={services} />}
       </div>
     </section>
   )
